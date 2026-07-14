@@ -1,6 +1,8 @@
-function Header({ theme, toggleTheme, noteCount }) {
+function Header({ theme, toggleTheme, noteCount, onMenuClick }) {
   return (
     <div className="page-header">
+      <button className="mobile-menu-btn" onClick={onMenuClick}>☰</button>
+
       <div className="header-text">
         <h1><span className="pin-emoji">📌</span> Sticky Notes Board</h1>
         <p className="subtitle">Fun, colorful & interactive sticky notes board</p>

@@ -21,6 +21,7 @@ function App() {
   const [searchTerm, setSearchTerm] = useState("");
   const [showModal, setShowModal] = useState(false);
   const [showForm, setShowForm] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     localStorage.setItem("notenest-notes", JSON.stringify(notes));
@@ -80,6 +81,8 @@ function App() {
         theme={theme}
         toggleTheme={toggleTheme}
         onNewNote={() => setShowForm(true)}
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
       />
 
       <main>
@@ -87,11 +90,13 @@ function App() {
           theme={theme}
           toggleTheme={toggleTheme}
           noteCount={notes.filter((n) => !n.trashed).length}
+          onMenuClick={() => setSidebarOpen(true)}
         />
         <SearchBar
           searchTerm={searchTerm}
           onSearchChange={setSearchTerm}
           onFilterClick={toggleFilterView}
+          isPinnedFilter={view === "pinned"}
         />
 
         {visible.length === 0 ? (

@@ -1,4 +1,4 @@
-function Sidebar({ view, setView, theme, toggleTheme, onNewNote }) {
+function Sidebar({ view, setView, theme, toggleTheme, onNewNote, isOpen, onClose }) {
   const items = [
     { key: "all", label: "All Notes", icon: "📋" },
     { key: "pinned", label: "Pinned", icon: "⭐" },
@@ -6,35 +6,53 @@ function Sidebar({ view, setView, theme, toggleTheme, onNewNote }) {
     { key: "trash", label: "Trash", icon: "🗑" },
   ];
 
+  function handleNavClick(key) {
+    setView(key);
+    onClose();
+  }
+
   return (
-    <aside className="sidebar">
-      <h2 className="logo">📝 NoteNest</h2>
+    <>
+      {isOpen && <div className="sidebar-overlay" onClick={onClose} />}
 
-      <button className="new-note-btn" onClick={onNewNote}>
-        + New Note
-      </button>
+      <aside className={`sidebar ${isOpen ? "open" : ""}`}>
+        <div className="sidebar-top">
+          <h2 className="logo">📝 NoteNest</h2>
+          <button className="sidebar-close" onClick={onClose}>✕</button>
+        </div>
 
-      <nav>
-        {items.map((item) => (
-          <button
-            key={item.key}
-            className={`nav-item ${view === item.key ? "active" : ""}`}
-            onClick={() => setView(item.key)}
-          >
-            <span>{item.icon}</span> {item.label}
+        <button
+          className="new-note-btn"
+          onClick={() => {
+            onNewNote();
+            onClose();
+          }}
+        >
+          + New Note
+        </button>
+
+        <nav>
+          {items.map((item) => (
+            <button
+              key={item.key}
+              className={`nav-item ${view === item.key ? "active" : ""}`}
+              onClick={() => handleNavClick(item.key)}
+            >
+              <span>{item.icon}</span> {item.label}
+            </button>
+          ))}
+        </nav>
+
+        <div className="sidebar-footer">
+          <button className="nav-item" onClick={() => handleNavClick("settings")}>
+            ⚙️ Settings
           </button>
-        ))}
-      </nav>
-
-      <div className="sidebar-footer">
-        <button className="nav-item" onClick={() => setView("settings")}>
-          ⚙️ Settings
-        </button>
-        <button className="theme-toggle" onClick={toggleTheme}>
-          {theme === "dark" ? "☀️" : "🌙"}
-        </button>
-      </div>
-    </aside>
+          <button className="theme-toggle" onClick={toggleTheme}>
+            {theme === "dark" ? "☀️" : "🌙"}
+          </button>
+        </div>
+      </aside>
+    </>
   );
 }
 
