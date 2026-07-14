@@ -637,3 +637,36 @@ main { flex: 1; padding: 24px 30px 60px; max-width: 900px; }
   background: #e8763a;
   color: white;
 }
+
+.mobile-fab {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-fab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f2c94c, #e8763a);
+    color: #2a1a0a;
+    border: none;
+    box-shadow: 0 6px 16px rgba(232, 118, 58, 0.45);
+    cursor: pointer;
+    z-index: 90;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .mobile-fab:active {
+    transform: scale(0.92);
+  }
+
+  .mobile-fab:hover {
+    box-shadow: 0 8px 20px rgba(232, 118, 58, 0.6);
+  }
+}

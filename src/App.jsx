@@ -1,3 +1,4 @@
+import { Plus } from "lucide-react";
 import Header from "./components/Header";
 import { useState, useEffect } from "react";
 import "./App.css";
@@ -134,6 +135,11 @@ function App() {
           onClose={() => setShowModal(false)}
         />
       )}
+
+      <button className="mobile-fab" onClick={() => setShowForm(true)}>
+        <Plus size={22} />
+      </button>
+
     </div>
   );
 }
