@@ -1,0 +1,20 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  transition: background 0.3s ease;
+}
+
+body.dark {
+  background-color: #241a12;
+  background-image: radial-gradient(circle, #3a2e21 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: #f4e9d8;
+}
+
+body.light {
+  background-color: #f3ede3;
+  background-image: radial-gradient(circle, #ddd2bd 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: #2a2015;
+}
